@@ -1,0 +1,53 @@
+corpus_name: hdfc_groww_v1
+
+seeds:
+  - slug: hdfc-mutual-funds
+    scheme_name: HDFC Mutual Fund
+    page_type: amc
+    url: https://groww.in/mutual-funds/amc/hdfc-mutual-funds
+  - slug: hdfc-large-cap-fund-direct-growth
+    scheme_name: HDFC Large Cap Fund Direct Growth
+    page_type: scheme
+    url: https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth
+  - slug: hdfc-equity-fund-direct-growth
+    scheme_name: HDFC Flexi Cap Direct Plan Growth
+    page_type: scheme
+    url: https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth
+  - slug: hdfc-elss-tax-saver-fund-direct-plan-growth
+    scheme_name: HDFC ELSS Tax Saver Fund Direct Plan Growth
+    page_type: scheme
+    url: https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth
+  - slug: hdfc-mid-cap-fund-direct-growth
+    scheme_name: HDFC Mid Cap Fund Direct Growth
+    page_type: scheme
+    url: https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth
+
+embedding:
+  model: sentence-transformers/all-MiniLM-L6-v2
+
+chroma:
+  persist_dir: artifacts/chroma
+  collection_name: hdfc_faq
+
+retrieval:
+  top_k: 4
+
+paths:
+  loaded_dir: artifacts/loaded
+  chunks_path: artifacts/chunks/chunks.jsonl
+  embeddings_meta_path: artifacts/embeddings/embeddings.meta.json
+
+# Used for refusals and redirects only. Not scraped from the seed pages.
+official_links:
+  - url: https://investor.sebi.gov.in/
+    type: education
+    used_for: advice refusal
+    scheme_name: ""
+  - url: https://www.hdfcfund.com/mutual-funds/factsheets
+    type: factsheet
+    used_for: performance redirect
+    scheme_name: ""
+  - url: https://groww.in/help/mutual-funds/mf-others/how-to-download-capital-gain-report--50
+    type: statement_help
+    used_for: capital-gains statement download
+    scheme_name: ""
